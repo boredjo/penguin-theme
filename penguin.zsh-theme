@@ -36,7 +36,7 @@ hash_color() {
 function precmd() {
   echo $'\e[38;5;241m'
 
-  for i in {1..$((COLUMNS) - 10)}
+  for i in {1..$((COLUMNS-10))}
   do
     echo -ne '-'
   done
