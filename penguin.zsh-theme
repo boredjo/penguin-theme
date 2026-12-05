@@ -65,16 +65,12 @@ function precmd() {
     fi
 }
 
-function preexec() {
-    zle reset-prompt
-}
 
 PROMPT=$'\U1F427 ' # penguin
 PROMPT+=$'%{$(hash_color "$USER")%}%n%{$reset_color%}' # user
 PROMPT+=$'@%{$(hash_color "$HOST")%}%m%{$reset_color%} ' # @host
 PROMPT+=$'\e[38;5;241~%~ ' # pwd
 PROMPT+=$'\n\U2BA1%{$reset_color%}' # new line
-RPROMPT="[%*]"
 
 if [[ -n "$PR_VENV" ]]; then
   PROMPT+=$'($PR_VENV) '
