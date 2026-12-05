@@ -39,7 +39,7 @@ function precmd() {
         echo -ne '\e[38;5;241m-'
     done
 
-    echo " [$(date +%T)] "
+    echo "-[$(date +%T)]-"
 
     # Get APM info
     if [[ -x "$(whence -p ibam)" ]]; then
