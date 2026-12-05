@@ -34,7 +34,7 @@ hash_color() {
 
 
 function precmd() {
-    for i in {10..$((COLUMNS))}
+    for i in {11..$((COLUMNS))}
     do
         echo -ne '\e[38;5;241m-'
     done
@@ -71,6 +71,7 @@ PROMPT+=$'%{$(hash_color "$USER")%}%n%{$reset_color%}' # user
 PROMPT+=$'@%{$(hash_color "$HOST")%}%m%{$reset_color%} ' # @host
 PROMPT+=$'\e[38;5;241~%~ ' # pwd
 PROMPT+=$'\n\U2BA1%{$reset_color%}' # new line
+RPROMT= $'[%*]'
 
 if [[ -n "$PR_VENV" ]]; then
   PROMPT+=$'($PR_VENV) '
