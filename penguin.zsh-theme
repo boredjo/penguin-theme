@@ -34,15 +34,16 @@ hash_color() {
 
 
 function precmd() {
-  dash='\e[38;5;241m-'
-  for i in {1..$((COLUMNS))}
+  echo $'\e[38;5;241m'
+
+  for i in {1..$((COLUMNS) - 10)}
   do
-    echo -ne $dash
+    echo -ne '-'
   done
 
-  echo '' # new line
+  echo $'[%*]' # new line
 
-  # Get APM info.
+  # Get APM info
   if [[ -x "$(whence -p ibam)" ]]; then
       PR_APM_RESULT=$(ibam --percentbattery)
   elif [[ -x "$(whence -p apm)" ]]; then
@@ -68,7 +69,6 @@ function precmd() {
 
 
 PROMPT=$'\U1F427 ' # penguin
-PROMPT+=$'\e[38;5;241m[%D{%L:%M:%S}] ' # time
 PROMPT+=$'%{$(hash_color "$USER")%}%n%{$reset_color%}' # user
 PROMPT+=$'@%{$(hash_color "$HOST")%}%m%{$reset_color%} ' # @host
 PROMPT+=$'\e[38;5;241~%~ ' # pwd
@@ -82,9 +82,3 @@ fi
 
 
 
-# keep time fresh
-TMOUT=1
-
-TRAPALRM() {
-    zle reset-prompt
-}
