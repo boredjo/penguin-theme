@@ -65,6 +65,9 @@ function precmd() {
     fi
 }
 
+function preexec() {
+    zle reset-prompt
+}
 
 PROMPT=$'\U1F427 ' # penguin
 PROMPT+=$'%{$(hash_color "$USER")%}%n%{$reset_color%}' # user
