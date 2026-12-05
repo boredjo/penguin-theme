@@ -34,39 +34,40 @@ hash_color() {
 
 
 function precmd() {
-  echo -ne $'\e[38;5;241m'
-  for i in {1..$((COLUMNS-10))}
-  do
-    echo -ne '-'
-  done
+    echo -ne $'\e[38;5;241m'
+    for i in {1..$((COLUMNS-10))}
+    do
+        echo -ne '-'
+    done
 
-  # Get APM info
-  if [[ -x "$(whence -p ibam)" ]]; then
-      PR_APM_RESULT=$(ibam --percentbattery)
-  elif [[ -x "$(whence -p apm)" ]]; then
-      PR_APM_RESULT=$(apm)
-  fi
+    echo "[$(date +%T)]"
 
-  ### https://aperiodic.net/pip/prompt/prompt.txt
-  # Show virtual environment
+    # Get APM info
+    if [[ -x "$(whence -p ibam)" ]]; then
+        PR_APM_RESULT=$(ibam --percentbattery)
+    elif [[ -x "$(whence -p apm)" ]]; then
+        PR_APM_RESULT=$(apm)
+    fi
 
-  PR_VENV=""
-  if [[ -n "$POETRY_ACTIVE" ]]; then
-      # I'm not sure how to tell _which_ Poetry venv is running, so that
-      # information gets left out.  Sigh.
-      PR_VENV="${PR_VENV}${PR_BLUE}[${PR_GREEN}poetry${PR_BLUE}]${PR_SHIFT_IN}${PR_HBAR}${PR_SHIFT_OUT}"
-  fi
-  if [[ -n "$CONDA_DEFAULT_ENV" ]]; then
-      PR_VENV="${PR_VENV}${PR_BLUE}[${PR_GREEN}conda${PR_BLUE}:${PR_GREEN}${CONDA_DEFAULT_ENV}${PR_BLUE}]${PR_SHIFT_IN}${PR_HBAR}${PR_SHIFT_OUT}"
-  fi
-  if [[ -n "$VIRTUAL_ENV" ]]; then
-      PR_VENV="${PR_VENV}${PR_BLUE}[${PR_GREEN}venv${PR_BLUE}:${PR_GREEN}${VIRTUAL_ENV/#${HOME}/~}${PR_BLUE}]${PR_SHIFT_IN}${PR_HBAR}${PR_SHIFT_OUT}"
-  fi
+    ### https://aperiodic.net/pip/prompt/prompt.txt
+    # Show virtual environment
+
+    PR_VENV=""
+    if [[ -n "$POETRY_ACTIVE" ]]; then
+        # I'm not sure how to tell _which_ Poetry venv is running, so that
+        # information gets left out.  Sigh.
+        PR_VENV="${PR_VENV}${PR_BLUE}[${PR_GREEN}poetry${PR_BLUE}]${PR_SHIFT_IN}${PR_HBAR}${PR_SHIFT_OUT}"
+    fi
+    if [[ -n "$CONDA_DEFAULT_ENV" ]]; then
+        PR_VENV="${PR_VENV}${PR_BLUE}[${PR_GREEN}conda${PR_BLUE}:${PR_GREEN}${CONDA_DEFAULT_ENV}${PR_BLUE}]${PR_SHIFT_IN}${PR_HBAR}${PR_SHIFT_OUT}"
+    fi
+    if [[ -n "$VIRTUAL_ENV" ]]; then
+        PR_VENV="${PR_VENV}${PR_BLUE}[${PR_GREEN}venv${PR_BLUE}:${PR_GREEN}${VIRTUAL_ENV/#${HOME}/~}${PR_BLUE}]${PR_SHIFT_IN}${PR_HBAR}${PR_SHIFT_OUT}"
+    fi
 }
 
 
-PROMPT=$'[%*]%{$reset_color%}\n' # right hand time
-PROMPT+=$'\U1F427 ' # penguin
+PROMPT=$'\U1F427 ' # penguin
 PROMPT+=$'%{$(hash_color "$USER")%}%n%{$reset_color%}' # user
 PROMPT+=$'@%{$(hash_color "$HOST")%}%m%{$reset_color%} ' # @host
 PROMPT+=$'\e[38;5;241~%~ ' # pwd
