@@ -34,14 +34,11 @@ hash_color() {
 
 
 function precmd() {
-  echo $'\e[38;5;241m'
-
+  echo -ne $'\e[38;5;241m'
   for i in {1..$((COLUMNS-10))}
   do
     echo -ne '-'
   done
-
-  echo $'[%*]' # new line
 
   # Get APM info
   if [[ -x "$(whence -p ibam)" ]]; then
@@ -68,7 +65,8 @@ function precmd() {
 }
 
 
-PROMPT=$'\U1F427 ' # penguin
+PROMPT=$'[%*]%{$reset_color%}\n' # right hand time
+PROMPT+=$'\U1F427 ' # penguin
 PROMPT+=$'%{$(hash_color "$USER")%}%n%{$reset_color%}' # user
 PROMPT+=$'@%{$(hash_color "$HOST")%}%m%{$reset_color%} ' # @host
 PROMPT+=$'\e[38;5;241~%~ ' # pwd
