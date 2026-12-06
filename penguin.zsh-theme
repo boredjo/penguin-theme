@@ -73,9 +73,7 @@ PROMPT+=$'\e[38;5;241~%~ ' # pwd
 PROMPT+=$'\n\U2BA1%{$reset_color%}' # new line
 
 if [[ -n "$PR_VENV" ]]; then
-  PROMPT+=$'($PR_VENV) '
-else
-  PROMPT+=' '
+  RPROMPT+=$'($PR_VENV)'
 fi
 
 
